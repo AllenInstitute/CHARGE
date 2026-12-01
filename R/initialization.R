@@ -19,10 +19,11 @@ table_names <- c(
   "Consensus Spinal Cord (2026): Human, 10x seq",
   "Consensus Spinal Cord (2026): Mouse, 10x seq",
   "Consensus Spinal Cord (2026): Macaque, 10x seq",
-  "HMBA annotation WG - olfactory bulb: Human, 10x-seq",
-  "HMBA annotation WG - cerebellum: Human, 10x-seq",
-  "HMBA annotation WG - non-neuronal: Human, 10x-seq",
-  "HMBA annotation WG - thalamus: Human, 10x-seq"
+  "HMBA annotation - ALL SUBCLASSES: Human, 10x-seq",
+  "HMBA annotation - olfactory bulb WG: Human, 10x-seq",
+  "HMBA annotation - cerebellum WG: Human, 10x-seq",
+  "HMBA annotation - non-neuronal WG: Human, 10x-seq",
+  "HMBA annotation - thalamus WG: Human, 10x-seq"
 )
 
 #... what category each table is included in on the main page?
@@ -43,7 +44,12 @@ categories <- factor(c(
   "Other mammalian brain cell types",
   "Human brain cell types",
   "Mouse brain cell types",
-  "Other mammalian brain cell types"
+  "Other mammalian brain cell types",
+  "Human brain cell types",
+  "Human brain cell types",
+  "Human brain cell types",
+  "Human brain cell types",
+  "Human brain cell types"
   ),
 # This is the order they will show up on in the list. **MAKE SURE THERE ARE NO TYPOS!**
 levels = c(
@@ -74,6 +80,7 @@ table_locations <- c(
   paste0(S3_folder,"CHARGE_SpC_Human_10102026.RData"),
   paste0(S3_folder,"CHARGE_SpC_Mouse_10102026.RData"),
   paste0(S3_folder,"CHARGE_SpC_Macaque_10102026.RData"),
+  paste0(S3_folder,"CHARGE_subclasses_human.RData"),
   paste0(S3_folder,"CHARGE_olfactory.bulb_human.RData"),
   paste0(S3_folder,"CHARGE_cerebellum_human.RData"),
   paste0(S3_folder,"CHARGE_nn.RData"),
@@ -117,14 +124,15 @@ descriptions   <- c(
 
   "Explore cell types in MACAQUE Spinal Cord. These data are part of a cross-species consensus taxonomy to be released soon on Allen Brain Map, and that are described as part of Schmitz, Johanesen, et al 2026 (bioRxiv; https://www.biorxiv.org/content/10.64898/2026.02.04.703852v1). Note that the constellation diagrams are currently not working, but that will not impact genes identified.",
 
-  "FOR USE WITH CELL TYPE TAXONOMY ANNOTATION EFFORTS. Explore cell types in HUMAN whole brain that are of interest to the OLFACTORY BULB working group. This view shows a relevant subset of human data from the HMBA cross-species consensus taxonomy v0.5. Additional information is available from https://brain-map.org/consortia/hmba/hmba-release-whole-brain (currently password-protected).",
+  "FOR USE WITH CELL TYPE TAXONOMY ANNOTATION EFFORTS. Explore cell types spanning the HUMAN whole brain at the level of subclasses (e.g., clusters are omitted). This view includes the full set of human subclasses from the HMBA cross-species consensus taxonomy v0.5. Additional information is available from https://brain-map.org/consortia/hmba/hmba-release-whole-brain (currently password-protected). **NOTE: ABC Atlas links go to SEA-AD data set since HMBA data sets are password protected.**",
 
-   "FOR USE WITH CELL TYPE TAXONOMY ANNOTATION EFFORTS. Explore cell types in HUMAN whole brain that are of interest to the CEREBELLUM working group. This view shows a relevant subset of human data from the HMBA cross-species consensus taxonomy v0.5. Additional information is available from https://brain-map.org/consortia/hmba/hmba-release-whole-brain (currently password-protected).",
+  "FOR USE WITH CELL TYPE TAXONOMY ANNOTATION EFFORTS. Explore cell types in HUMAN whole brain that are of interest to the OLFACTORY BULB working group. This view shows a relevant subset of human data from the HMBA cross-species consensus taxonomy v0.5. Additional information is available from https://brain-map.org/consortia/hmba/hmba-release-whole-brain (currently password-protected). **NOTE: ABC Atlas links go to SEA-AD data set since HMBA data sets are password protected.**",
+
+  "FOR USE WITH CELL TYPE TAXONOMY ANNOTATION EFFORTS. Explore cell types in HUMAN whole brain that are of interest to the CEREBELLUM working group. This view shows a relevant subset of human data from the HMBA cross-species consensus taxonomy v0.5. Additional information is available from https://brain-map.org/consortia/hmba/hmba-release-whole-brain (currently password-protected). **NOTE: ABC Atlas links go to SEA-AD data set since HMBA data sets are password protected.**",
   
-   "FOR USE WITH CELL TYPE TAXONOMY ANNOTATION EFFORTS. Explore cell types in HUMAN whole brain that are of interest to the NON_NEURONAL CELL working group. This view shows a relevant subset of human data from the HMBA cross-species consensus taxonomy v0.5. Additional information is available from https://brain-map.org/consortia/hmba/hmba-release-whole-brain (currently password-protected).",
+  "FOR USE WITH CELL TYPE TAXONOMY ANNOTATION EFFORTS. Explore cell types in HUMAN whole brain that are of interest to the NON_NEURONAL CELL working group. This view shows a relevant subset of human data from the HMBA cross-species consensus taxonomy v0.5. Additional information is available from https://brain-map.org/consortia/hmba/hmba-release-whole-brain (currently password-protected). **NOTE: ABC Atlas links go to SEA-AD data set since HMBA data sets are password protected.**",
   
-   "FOR USE WITH CELL TYPE TAXONOMY ANNOTATION EFFORTS. Explore cell types in HUMAN whole brain that are of interest to the THALAMUS working group. This view shows a relevant subset of human data from the HMBA cross-species consensus taxonomy v0.5. Additional information is available from https://brain-map.org/consortia/hmba/hmba-release-whole-brain (currently password-protected)."
-  
+  "FOR USE WITH CELL TYPE TAXONOMY ANNOTATION EFFORTS. Explore cell types in HUMAN whole brain that are of interest to the THALAMUS working group. This view shows a relevant subset of human data from the HMBA cross-species consensus taxonomy v0.5. Additional information is available from https://brain-map.org/consortia/hmba/hmba-release-whole-brain (currently password-protected). **NOTE: ABC Atlas links go to SEA-AD data set since HMBA data sets are password protected.**"
   
 )
 
@@ -146,10 +154,11 @@ web_urls <- c(
     "SpC_human",
     "SpC_human",  # Because mouse genes show human orthologs
     "SpC_macaque",
-    "MTG_human_SEAAD", # REPLACE WITH HMBA LINK
-    "MTG_human_SEAAD", # REPLACE WITH HMBA LINK
-    "MTG_human_SEAAD", # REPLACE WITH HMBA LINK
-    "MTG_human_SEAAD"  # REPLACE WITH HMBA LINK
+    "MTG_human_SEAAD", # REPLACE WITH HMBA ABC ATLAS LINK WHEN AVAILABLE
+    "MTG_human_SEAAD", # REPLACE WITH HMBA ABC ATLAS LINK WHEN AVAILABLE
+    "MTG_human_SEAAD", # REPLACE WITH HMBA ABC ATLAS LINK WHEN AVAILABLE
+    "MTG_human_SEAAD", # REPLACE WITH HMBA ABC ATLAS LINK WHEN AVAILABLE
+    "MTG_human_SEAAD"  # REPLACE WITH HMBA ABC ATLAS LINK WHEN AVAILABLE
     
 )
 

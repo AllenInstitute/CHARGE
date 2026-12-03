@@ -2,10 +2,13 @@
 
 #... what is is called in the main page?
 table_names <- c(
-  "Consensus Basal Ganglia (2025): Human, 10x seq",
-  "Consensus Basal Ganglia (2025): Macaque, 10x seq",
-  "Consensus Basal Ganglia (2025): Marmoset, 10x seq",
+  "Consensus Basal Ganglia (2026): Human, 10x seq",
+  "Consensus Basal Ganglia (2026): Macaque, 10x seq",
+  "Consensus Basal Ganglia (2026): Marmoset, 10x seq",
   "SEA-AD Multi-region cell types (2026): Human, 10x seq",
+  "Consensus Spinal Cord (2026): Human, 10x seq",
+  "Consensus Spinal Cord (2026): Mouse, 10x seq",
+  "Consensus Spinal Cord (2026): Macaque, 10x seq",
   "Human Middle temporal gyrus (2022): 10x seq",
   "Human Middle temporal gyrus (2018): SMART-seq",
   "Human Primary motor cortex (2020): SMART-seq",
@@ -16,9 +19,6 @@ table_names <- c(
   "Comparative LGN (2018): Human, SMART-seq",
   "Comparative LGN (2018): Mouse, SMART-seq",
   "Comparative LGN (2018): Macaque, SMART-seq",
-  "Consensus Spinal Cord (2026): Human, 10x seq",
-  "Consensus Spinal Cord (2026): Mouse, 10x seq",
-  "Consensus Spinal Cord (2026): Macaque, 10x seq",
   "HMBA annotation - ALL SUBCLASSES: Human, 10x-seq",
   "HMBA annotation - olfactory bulb WG: Human, 10x-seq",
   "HMBA annotation - cerebellum WG: Human, 10x-seq",
@@ -33,15 +33,15 @@ categories <- factor(c(
   "Other mammalian brain cell types",
   "Human brain cell types",
   "Human brain cell types",
-  "Human brain cell types",
-  "Human brain cell types",
-  "Human brain cell types",
-  "Mouse brain cell types",
-  "Mouse brain cell types",
-  "Mouse brain cell types",
-  "Human brain cell types",
   "Mouse brain cell types",
   "Other mammalian brain cell types",
+  "Human brain cell types",
+  "Human brain cell types",
+  "Human brain cell types",
+  "Human brain cell types",
+  "Mouse brain cell types",
+  "Mouse brain cell types",
+  "Mouse brain cell types",
   "Human brain cell types",
   "Mouse brain cell types",
   "Other mammalian brain cell types",
@@ -63,10 +63,13 @@ levels = c(
 #... where is the CHARGE.RData file?
 S3_folder = "s3://pga-genomics-wg-802451596237-us-west-2/CHARGE_data/"
 table_locations <- c(
-  paste0(S3_folder,"Human_HMBA_basalganglia_AIT_pre-print_CHARGE.RData"),
-  paste0(S3_folder,"Macaque_HMBA_basalganglia_AIT_pre-print_CHARGE.RData"),
-  paste0(S3_folder,"Marmoset_HMBA_basalganglia_AIT_pre-print_CHARGE.RData"),
+  paste0(S3_folder,"Human_HMBA_basalganglia_AIT_final_CHARGE.RData"),
+  paste0(S3_folder,"Macaque_HMBA_basalganglia_AIT_final_CHARGE.RData"),
+  paste0(S3_folder,"Marmoset_HMBA_basalganglia_AIT_final_CHARGE.RData"),
   paste0(S3_folder,"CHARGE_SEAAD_multiregion.RData"),
+  paste0(S3_folder,"CHARGE_SpC_Human_10312026.RData"),
+  paste0(S3_folder,"CHARGE_SpC_Mouse_10312026.RData"),
+  paste0(S3_folder,"CHARGE_SpC_Macaque_10312026.RData"),
   paste0(S3_folder,"Human_MTG_SEAAD_04042025_CHARGE.RData"),
   paste0(S3_folder,"Human_MTG_SMART_seq_08082025_CHARGE.RData"),
   paste0(S3_folder,"Human_M1_10X_seq_04042025_CHARGE.RData"),
@@ -77,9 +80,6 @@ table_locations <- c(
   paste0(S3_folder,"Human_LGN_SMART_seq_04042025_CHARGE.RData"),
   paste0(S3_folder,"Mouse_LGN_SMART_seq_04042025_CHARGE.RData"),
   paste0(S3_folder,"Macaque_LGN_SMART_seq_04042025_CHARGE.RData"),
-  paste0(S3_folder,"CHARGE_SpC_Human_10102026.RData"),
-  paste0(S3_folder,"CHARGE_SpC_Mouse_10102026.RData"),
-  paste0(S3_folder,"CHARGE_SpC_Macaque_10102026.RData"),
   paste0(S3_folder,"CHARGE_subclasses_human.RData"),
   paste0(S3_folder,"CHARGE_olfactory.bulb_human.RData"),
   paste0(S3_folder,"CHARGE_cerebellum_human.RData"),
@@ -90,13 +90,19 @@ table_locations <- c(
 
 descriptions   <- c(
 
-  "Explore cell types in HUMAN basal ganglia. These data are part of a cross-species consensus taxonomy released 11/13/2025 on Allen Brain Map. Download the data and explore the comprehensive, highly granular cell atlas spanning adult human, macaque, and marmoset brains that links brain structure, function and cellular architecture at https://brain-map.org/consortia/hmba/hmba-release-basal-ganglia. Note that the colors in these plots do not currently match reported cell type colors, and will be updated soon.",
+  "(Updated!) Explore cell types in HUMAN basal ganglia. These data are part of the UPDATED cross-species consensus taxonomy updated November 2026 on Allen Brain Map and published in Johansen, Fu, et al 2026 (Cell: https://doi.org/10.1016/j.cell.2026.10.012). Download the data and explore the comprehensive, highly granular cell atlas spanning adult human, macaque, and marmoset brains that links brain structure, function and cellular architecture at https://brain-map.org/consortia/hmba/hmba-release-basal-ganglia.",
   
-  "Explore cell types in MACAQUE basal ganglia. These data are part of a cross-species consensus taxonomy released 11/13/2025 on Allen Brain Map. Download the data and explore the comprehensive, highly granular cell atlas spanning adult human, macaque, and marmoset brains that links brain structure, function and cellular architecture at https://brain-map.org/consortia/hmba/hmba-release-basal-ganglia. Note that the colors in these plots do not currently match reported cell type colors, and will be updated soon.",
+  "(Updated!) Explore cell types in MACAQUE basal ganglia. These data are part of the UPDATED cross-species consensus taxonomy updated November 2026 on Allen Brain Map and published in Johansen, Fu, et al 2026 (Cell: https://doi.org/10.1016/j.cell.2026.10.012). Download the data and explore the comprehensive, highly granular cell atlas spanning adult human, macaque, and marmoset brains that links brain structure, function and cellular architecture at https://brain-map.org/consortia/hmba/hmba-release-basal-ganglia.",
   
-  "Explore cell types in MARMOSET basal ganglia. These data are part of a cross-species consensus taxonomy released 11/13/2025 on Allen Brain Map. Download the data and explore the comprehensive, highly granular cell atlas spanning adult human, macaque, and marmoset brains that links brain structure, function and cellular architecture at https://brain-map.org/consortia/hmba/hmba-release-basal-ganglia. Note that the colors in these plots do not currently match reported cell type colors, and will be updated soon.",
+  "(Updated!) Explore cell types in MARMOSET basal ganglia. These data are part of the UPDATED cross-species consensus taxonomy updated November 2026 on Allen Brain Map and published in Johansen, Fu, et al 2026 (Cell: https://doi.org/10.1016/j.cell.2026.10.012). Download the data and explore the comprehensive, highly granular cell atlas spanning adult human, macaque, and marmoset brains that links brain structure, function and cellular architecture at https://brain-map.org/consortia/hmba/hmba-release-basal-ganglia.",
 
-  "Explore cell types from the SEA-AD multi-region studies spanning 10 human neocortical and allocortical areas, in the taxonomy released late 2026. Underlying data and additonal visualizations are available at sea-ad.org. These cell types represent the cell types described in Travaglini, Gabitto, Ding, et al 2023 (bioRxiv; https://doi.org/10.64898/2026.07.01.734821).",
+  "(New!) Explore cell types from the SEA-AD multi-region studies spanning 10 human neocortical and allocortical areas, in the taxonomy released late 2026. Underlying data and additonal visualizations are available at sea-ad.org. These cell types represent the cell types described in Travaglini, Gabitto, Ding, et al 2023 (bioRxiv; https://doi.org/10.64898/2026.07.01.734821).",
+
+  "(Updated!) Explore cell types in HUMAN Spinal Cord. These data are part of a cross-species consensus taxonomy to be released soon on Allen Brain Map, and that are described as part of Schmitz, Johanesen, et al 2026 (bioRxiv; https://www.biorxiv.org/content/10.64898/2026.02.04.703852v1). These files have been updated in November 2026 to refect the final taxonomy.",
+
+  "(Updated!) Explore cell types in MOUSE Spinal Cord. These data are part of a cross-species consensus taxonomy to be released soon on Allen Brain Map, and that are described as part of Schmitz, Johanesen, et al 2026 (bioRxiv; https://www.biorxiv.org/content/10.64898/2026.02.04.703852v1). These files have been updated in November 2026 to refect the final taxonomy",
+
+  "(Updated!) Explore cell types in MACAQUE Spinal Cord. These data are part of a cross-species consensus taxonomy to be released soon on Allen Brain Map, and that are described as part of Schmitz, Johanesen, et al 2026 (bioRxiv; https://www.biorxiv.org/content/10.64898/2026.02.04.703852v1). These files have been updated in November 2026 to refect the final taxonomy",
 
   "Explore cell types in human middle temporal gyrus (MTG) circa 2025 as described in Gabitto, Travaglini, et al 2024 (Nature Neuroscience; https://doi.org/10.1038/s41593-024-01774-5)! Underlying data and additonal visualizations are available at https://portal.brain-map.org/atlases-and-data/rnaseq/human-mtg-10x_sea-ad. Note that the data included here is from five adult healthy donors and does NOT include data from the 84 aged donors as part of the SEA-AD study (described at SEA-AD.org).",
   
@@ -117,12 +123,6 @@ descriptions   <- c(
   "Explore cell types in mouse dorsolateral geniculate complex (LGd) circa 2021 as described in Bakken, van Velthoven, Menon, et al, 2021 (eLife; https://doi.org/10.7554/eLife.64875)! Underlying data are available at https://portal.brain-map.org/atlases-and-data/rnaseq/comparative-lgn.",
   
   "Explore cell types in macaque lateral geniculate nucleus (LGN) circa 2021 as described in Bakken, van Velthoven, Menon, et al, 2021 (eLife; https://doi.org/10.7554/eLife.64875)! Underlying data are available at https://portal.brain-map.org/atlases-and-data/rnaseq/comparative-lgn.",
-
-  "Explore cell types in HUMAN Spinal Cord. These data are part of a cross-species consensus taxonomy to be released soon on Allen Brain Map, and that are described as part of Schmitz, Johanesen, et al 2026 (bioRxiv; https://www.biorxiv.org/content/10.64898/2026.02.04.703852v1). Note that the constellation diagrams are currently not working, but that will not impact genes identified.",
-
-  "Explore cell types in MOUSE Spinal Cord. These data are part of a cross-species consensus taxonomy to be released soon on Allen Brain Map, and that are described as part of Schmitz, Johanesen, et al 2026 (bioRxiv; https://www.biorxiv.org/content/10.64898/2026.02.04.703852v1). Note that the constellation diagrams are currently not working, but that will not impact genes identified.",
-
-  "Explore cell types in MACAQUE Spinal Cord. These data are part of a cross-species consensus taxonomy to be released soon on Allen Brain Map, and that are described as part of Schmitz, Johanesen, et al 2026 (bioRxiv; https://www.biorxiv.org/content/10.64898/2026.02.04.703852v1). Note that the constellation diagrams are currently not working, but that will not impact genes identified.",
 
   "FOR USE WITH CELL TYPE TAXONOMY ANNOTATION EFFORTS. Explore cell types spanning the HUMAN whole brain at the level of subclasses (e.g., clusters are omitted). This view includes the full set of human subclasses from the HMBA cross-species consensus taxonomy v0.5. Additional information is available from https://brain-map.org/consortia/hmba/hmba-release-whole-brain (currently password-protected). **NOTE: ABC Atlas links go to SEA-AD data set since HMBA data sets are password protected.**",
 

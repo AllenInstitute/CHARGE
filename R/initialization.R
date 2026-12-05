@@ -24,9 +24,8 @@ table_names <- c(
   "HMBA annotation - cerebellum WG: Human",
   "HMBA annotation - non-neuronal WG: Human",
   "HMBA annotation - thalamus WG: Human",
-  "HMBA annotation - hypothalamus WG: Human",
+  "HMBA annotation - hypothalamus WG: Human (slow)",
   "HMBA annotation - neocortex WG: Human (slow)",
-  "HMBA annotation - thalamus WG: Human (slow)",
   "HMBA annotation - medial temporal lobe WG: Human (SLOW!)",
   "HMBA annotation - midbrain WG: Human (SLOW!)"
 )
@@ -94,8 +93,8 @@ table_locations <- c(
   paste0(S3_folder,"CHARGE_cerebellum_human.RData"),
   paste0(S3_folder,"CHARGE_nn.RData"),
   paste0(S3_folder,"CHARGE_thalamus_human.RData"),
-  paste0(S3_folder,"CHARGE_neocortex_human.RData"),
   paste0(S3_folder,"CHARGE_hypothalamus_human.RData"),
+  paste0(S3_folder,"CHARGE_neocortex_human.RData"),
   paste0(S3_folder,"CHARGE_med.temp_human.RData"),
   paste0(S3_folder,"CHARGE_midbrain_human.RData")
 )
@@ -147,9 +146,9 @@ descriptions   <- c(
   
   "FOR USE WITH CELL TYPE TAXONOMY ANNOTATION EFFORTS. Explore cell types in HUMAN whole brain that are of interest to the THALAMUS working group. This view shows a relevant subset of human data from the HMBA cross-species consensus taxonomy v0.5. Additional information is available from https://brain-map.org/consortia/hmba/hmba-release-whole-brain (currently password-protected). **NOTE: ABC Atlas links go to SEA-AD data set since HMBA data sets are password protected.**",
 
-  "FOR USE WITH CELL TYPE TAXONOMY ANNOTATION EFFORTS. Explore cell types in HUMAN whole brain that are of interest to the NEOCORTEX working group. This view shows a relevant subset of human data from the HMBA cross-species consensus taxonomy v0.5. Additional information is available from https://brain-map.org/consortia/hmba/hmba-release-whole-brain (currently password-protected). **NOTE: ABC Atlas links go to SEA-AD data set since HMBA data sets are password protected.** Also note that this data set is LARGE and may be fairly slow to load and navigate. We encourage focused exploration of subsets of the taxonomy -- see the video on 'Focused exploration' for more information.",
-
   "FOR USE WITH CELL TYPE TAXONOMY ANNOTATION EFFORTS. Explore cell types in HUMAN whole brain that are of interest to the HYPOTHALAMUS working group. This view shows a relevant subset of human data from the HMBA cross-species consensus taxonomy v0.5. Additional information is available from https://brain-map.org/consortia/hmba/hmba-release-whole-brain (currently password-protected). **NOTE: ABC Atlas links go to SEA-AD data set since HMBA data sets are password protected.** Also note that this data set is LARGE and may be fairly slow to load and navigate. We encourage focused exploration of subsets of the taxonomy -- see the video on 'Focused exploration' for more information.",
+  
+  "FOR USE WITH CELL TYPE TAXONOMY ANNOTATION EFFORTS. Explore cell types in HUMAN whole brain that are of interest to the NEOCORTEX working group. This view shows a relevant subset of human data from the HMBA cross-species consensus taxonomy v0.5. Additional information is available from https://brain-map.org/consortia/hmba/hmba-release-whole-brain (currently password-protected). **NOTE: ABC Atlas links go to SEA-AD data set since HMBA data sets are password protected.** Also note that this data set is LARGE and may be fairly slow to load and navigate. We encourage focused exploration of subsets of the taxonomy -- see the video on 'Focused exploration' for more information.",
 
   "FOR USE WITH CELL TYPE TAXONOMY ANNOTATION EFFORTS. Explore cell types in HUMAN whole brain that are of interest to the MEDIAL TEMPORAL LOBE working group. This view shows a relevant subset of human data from the HMBA cross-species consensus taxonomy v0.5. Additional information is available from https://brain-map.org/consortia/hmba/hmba-release-whole-brain (currently password-protected). **NOTE: ABC Atlas links go to SEA-AD data set since HMBA data sets are password protected.** Also note that this data set is VERY LARGE and may be quite slow to load and navigate. We encourage focused exploration of subsets of the taxonomy -- see the video on 'Focused exploration' for more information.",
 
